@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of M. Fauzan F. (Flik), a frontend/system engineer from Indonesia who designs software for critical systems where hardware, map visualization, real-time data, and control come together." />
+  <title>M. Fauzan F. / Flik — Portfolio</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --soft: #888888;
+      --line: #e8e8e8;
+      --surface: #fafafa;
+      --accent: #2563eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    .page {
+      width: min(720px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 80px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 96px;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .hero {
+      margin-bottom: 86px;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      max-width: 640px;
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+      font-weight: 800;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.62;
+    }
+
+    .intro strong,
+    .text-block strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .button:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin-bottom: 22px;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-lead {
+      max-width: 620px;
+      margin: -8px 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .text-block p {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .list {
+      display: grid;
+      gap: 26px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 20px;
+    }
+
+    .date,
+    .meta {
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .item h3 {
+      margin-bottom: 6px;
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .item p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tags span {
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .tags span::before {
+      content: "#";
+      color: var(--accent);
+      margin-right: 1px;
+    }
+.project {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project:last-child {
+      border-bottom: 0;
+    }
+
+    .project a {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project h3 {
+      margin-bottom: 5px;
+      font-size: 17px;
+      letter-spacing: -0.025em;
+    }
+
+    .project p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .arrow {
+      color: var(--soft);
+      font-size: 18px;
+      transition: transform .2s ease, color .2s ease;
+    }
+
+    .project a:hover .arrow {
+      color: var(--accent);
+      transform: translate(3px, -3px);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+    }
+
+    .stack-card h3 {
+      margin-bottom: 6px;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .stack-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .article-meta {
+      margin-bottom: 6px;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .article-status {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .article-status a {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .contact {
+      padding-bottom: 0;
+    }
+
+    .contact p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    footer {
+      padding-top: 54px;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 32px, 720px);
+        padding-top: 28px;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 72px;
+      }
+
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        margin-bottom: 66px;
+      }
+
+      h1 {
+        font-size: clamp(36px, 11vw, 52px);
+        line-height: 1.08;
+      }
+
+      .intro {
+        font-size: 16px;
+        line-height: 1.62;
+      }
+
+      .item,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        gap: 6px;
+      }
+
+      .project a {
+        display: block;
+      }
+
+      .arrow {
+        display: inline-block;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="reveal">
+      <a class="brand" href="#">M. Fauzan F.</a>
+      <nav aria-label="Navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
+        <a href="#articles">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero reveal" id="about">
+      <p class="eyebrow">Frontend / System Engineer · Indonesia</p>
+      <h1>I design software for critical systems.</h1>
+      <p class="intro">
+        I’m <strong>M. Fauzan F.</strong>, also known as <strong>Flik</strong>. I started closer to electronics and production engineering, then moved deeper into frontend and system engineering for critical applications.
+      </p>
+      <div class="actions">
+        <a class="button" href="#projects">View projects</a>
+        <a class="button" href="https://medium.com/@mfflik" target="_blank" rel="noreferrer">Read articles</a>
+        <a class="button" href="mailto:fliklabdev@gmail.com">Email me</a>
+      </div>
+    </section>
+
+    <section class="reveal" id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <div>
+        <article class="project">
+          <a href="https://loka-server.pages.dev/" target="_blank" rel="noreferrer">
+            <div>
+              <div class="meta">Product · Geospatial Server</div>
+              <h3>Loka Server</h3>
+              <p>I built Loka Server because systems on closed networks still need maps. It turns GeoTIFF, Shapefile, GeoPackage, PostGIS, nautical charts and elevation data into WMS, WMTS, XYZ and 3D Tiles services from one web console, with terrain analysis such as viewshed and line of sight. It installs and runs fully offline on Windows, Linux or Docker.</p>
+              <div class="tags">
+                <span>GIS</span><span>OGC</span><span>Terrain</span><span>Offline</span>
+              </div>
+              <img class="shot" src="assets/loka-server.jpg" alt="Loka Server web console running a viewshed analysis" width="1280" height="800" loading="lazy" />
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="project">
+          <a href="https://loka-gl.pages.dev/examples/?example=packed-track" target="_blank" rel="noreferrer">
+            <div>
+              <div class="meta">Library · WebGPU Map Engine</div>
+              <h3>Loka.gl</h3>
+              <p>I started Loka.gl after running into map rendering limits with canvas and WebGL2 engines. Dense critical-track displays get hard when icons, shapes, labels and stacked styles all need to live together. Loka.gl renders maps with WebGPU. Below is the packed-track benchmark: 10,000 moving tracks in one draw call.</p>
+              <p>The name comes from <em>loka</em>, a Sanskrit word meaning world, place, or realm, and <em>GL</em> as a graphics library idea for WebGPU-based map rendering.</p>
+              <div class="tags">
+                <span>WebGPU</span><span>GIS</span><span>Maps</span><span>Realtime</span>
+              </div>
+              <img class="shot" src="assets/loka-gl.jpg" alt="Loka.gl benchmark with 10,000 tracks on a globe" width="1006" height="666" loading="lazy" />
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="project">
+          <a href="https://farchi.pages.dev/" target="_blank" rel="noreferrer">
+            <div>
+              <div class="meta">Tool · Diagrams and Docs as Code</div>
+              <h3>Farchi</h3>
+              <p>I started Farchi because I was often unsure how an architecture diagram should look, and most diagram tools only show one part of the system, not the whole picture. Farchi is diagrams and documents as code: one model in plain files drives C4 diagrams, step-by-step flows, an arc42 document and decision records, so they all tell the same story. It is one binary, and the result opens as one HTML file, with no server and no network.</p>
+              <div class="tags">
+                <span>Rust</span><span>React</span><span>C4</span><span>arc42</span>
+              </div>
+              <img class="shot" src="assets/farchi.jpg" alt="Farchi viewer showing a C4 container diagram" width="1280" height="800" loading="lazy" />
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="project">
+          <a href="https://layang.mff.web.id/" target="_blank" rel="noreferrer">
+            <div>
+              <div class="meta">Open Source · API Tooling</div>
+              <h3>Layang</h3>
+              <p>I started Layang because API documentation and mocking, especially for gRPC, can get confusing when frontend work has to move before the backend is ready. The goal is to keep documentation, mock responses, scenario testing, and workspace files in one place instead of jumping between separate tools.</p>
+              <p>The name has a small meaning behind it: in Javanese, <em>layang</em> can mean a message or letter, while in Indonesian, <em>layang-layang</em> means kite.</p>
+              <div class="tags">
+                <span>gRPC</span><span>React</span><span>TypeScript</span><span>Mocking</span>
+              </div>
+              <img class="shot" src="assets/layang.jpg" alt="Layang desktop app sending a gRPC request" width="1280" height="800" loading="lazy" />
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        </article>
+
+        <article class="project">
+          <a href="https://layang-opendds.mff.web.id/" target="_blank" rel="noreferrer">
+            <div>
+              <div class="meta">Open Source · DDS Simulator</div>
+              <h3>Layang ODDS</h3>
+              <p>DDS is important in critical systems, but the workflow around IDL, QoS, monitoring, and scenario testing can feel scattered. Layang ODDS brings the same Layang idea into OpenDDS workflows: Git-friendly documentation, IDL import, topic discovery, monitoring, publishing test messages, and QoS/scenario experimentation in one desktop tool.</p>
+              <div class="tags">
+                <span>OpenDDS</span><span>CEF</span><span>C++</span><span>React</span>
+              </div>
+              <img class="shot" src="assets/layang-odds.jpg" alt="Layang ODDS desktop app monitoring DDS topics" width="1280" height="800" loading="lazy" />
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal" id="work">
+      <h2 class="section-title">Work</h2>
+      <div class="list">
+        <article class="item">
+          <div class="date">PT Len IoT ·<br />2024 — Now</div>
+          <div>
+            <h3>System Engineer / Lead Frontend</h3>
+            <p>Leading and building frontend parts of Combat Management System interfaces. My work includes frontend architecture, microfrontend patterns, desktop application packaging, GIS/map workflows, and reusable UI libraries for real-time operational systems.</p>
+            <p>One achievement I’m proud of is designing a microfrontend architecture for web-engine-based critical systems, then mapping the application structure and integration boundaries with C4 models.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">PT Len Industri ·<br />2022 — 2024</div>
+          <div>
+            <h3>System Engineer / Software Developer</h3>
+            <p>Built command-and-control interfaces and map-based tools, including S-57 map server workflows, combat management modules, radar video visualization, and GIS track management.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">PT Len Industri ·<br />2019 — 2022</div>
+          <div>
+            <h3>Electronics / Product Engineer</h3>
+            <p>My career started in electronics, where I worked around production quality control, product service, repair, production optimization, PCB-related work, test jigs, and BOM preparation. That background is still important to me because I enjoy control systems and the connection between hardware behavior and software visualization.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal" id="articles">
+      <h2 class="section-title">Articles</h2>
+      <p class="section-lead">
+        I write notes from what I learn while building frontend systems: architecture decisions, microfrontends, real-time UI, mapping, and developer tooling.
+      </p>
+      <div id="medium-articles">
+        <p class="article-status">Trying to load my latest Medium posts...</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://medium.com/@mfflik" target="_blank" rel="noreferrer">View all on Medium</a>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p>
+        Let’s connect.
+      </p>
+      <div class="actions">
+        <a class="button" href="mailto:fliklabdev@gmail.com">fliklabdev@gmail.com</a>
+        <a class="button" href="https://medium.com/@mfflik" target="_blank" rel="noreferrer">Medium</a>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      © 2026 Flik.
+    </footer>
+  </main>
+
+  <script>
+    const mediumFeedUrl = 'https://medium.com/feed/@mfflik';
+    const mediumApiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(mediumFeedUrl)}`;
+
+    const stripHtml = (value) => {
+      const doc = new DOMParser().parseFromString(value || '', 'text/html');
+      return doc.body.textContent.replace(/\s+/g, ' ').trim();
+    };
+
+    const formatArticleDate = (value) => {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return 'Medium';
+      return new Intl.DateTimeFormat('en-US', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(date);
+    };
+
+    const createArticleCard = (item) => {
+      const article = document.createElement('article');
+      article.className = 'project';
+
+      const link = document.createElement('a');
+      link.href = item.link;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+
+      const content = document.createElement('div');
+
+      const meta = document.createElement('div');
+      meta.className = 'article-meta';
+      meta.textContent = formatArticleDate(item.pubDate);
+
+      const title = document.createElement('h3');
+      title.textContent = item.title || 'Untitled article';
+
+      const excerpt = document.createElement('p');
+      const text = stripHtml(item.description || item.content);
+      excerpt.textContent = text.length > 150 ? `${text.slice(0, 150)}...` : text;
+
+      content.append(meta, title, excerpt);
+
+      if (Array.isArray(item.categories) && item.categories.length > 0) {
+        const tags = document.createElement('div');
+        tags.className = 'tags';
+
+        item.categories.slice(0, 3).forEach((category) => {
+          const tag = document.createElement('span');
+          tag.textContent = category;
+          tags.appendChild(tag);
+        });
+
+        content.appendChild(tags);
+      }
+
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.textContent = '↗';
+
+      link.append(content, arrow);
+      article.appendChild(link);
+
+      return article;
+    };
+
+    const loadMediumArticles = async () => {
+      const container = document.getElementById('medium-articles');
+      if (!container) return;
+
+      try {
+        const response = await fetch(mediumApiUrl);
+        if (!response.ok) throw new Error('Failed to load Medium RSS feed');
+
+        const data = await response.json();
+        const items = Array.isArray(data.items) ? data.items.slice(0, 3) : [];
+
+        if (items.length === 0) {
+          throw new Error('No Medium articles found');
+        }
+
+        container.replaceChildren(...items.map(createArticleCard));
+      } catch (error) {
+        container.innerHTML = `
+          <p class="article-status">
+            Medium articles could not be loaded right now.
+            <a href="https://medium.com/@mfflik" target="_blank" rel="noreferrer">Open Medium profile ↗</a>
+          </p>
+        `;
+      }
+    };
+
+    loadMediumArticles();
+
+    if (window.anime) {
+      anime({
+        targets: '.reveal',
+        opacity: [0, 1],
+        translateY: [18, 0],
+        delay: anime.stagger(90),
+        duration: 700,
+        easing: 'easeOutExpo'
+      });
+    }
+  </script>
+</body>
+</html>
